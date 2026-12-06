@@ -8,10 +8,10 @@ import { photoAnalysisRepository } from "./photo-analysis.repository";
 vi.mock("./grok-client");
 vi.mock("./photo-analysis.repository");
 
-import type { createDb } from "@/db/client";
+import type { Db } from "@/db/client";
 
 describe("GrokPhotoWorkflow", () => {
-  const mockDb = {} as unknown as ReturnType<typeof createDb>;
+  const mockDb = {} as Db;
   const wallId = "default";
 
   beforeEach(() => {

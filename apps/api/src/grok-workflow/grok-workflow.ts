@@ -1,21 +1,21 @@
 import type { PhotoAnalysisDTO, PhotoDTO, WallId, WallSettings } from "@boothwall/shared";
-import type { DrizzleD1Database } from "drizzle-orm/d1";
 
 import type { PhotoUploadPlan, PhotoWorkflow } from "@/contracts/runtime";
+import type { Db } from "@/db/client";
 
 import { createGrokClient } from "./grok-client";
 import type { GrokConfig } from "./grok-types";
 import { photoAnalysisRepository } from "./photo-analysis.repository";
 
 export type GrokWorkflowConfig = {
-  db: DrizzleD1Database;
+  db: Db;
   wallId: WallId;
   grokApiKey?: string;
   grokModel?: string;
 };
 
 export class GrokPhotoWorkflow implements PhotoWorkflow {
-  private readonly db: DrizzleD1Database;
+  private readonly db: Db;
   private readonly wallId: WallId;
   private readonly grokClient: ReturnType<typeof createGrokClient> | null;
 
