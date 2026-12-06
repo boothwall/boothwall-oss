@@ -1,7 +1,7 @@
 import type { PhotoAnalysisDTO } from "@boothwall/shared";
 import { eq, inArray } from "drizzle-orm";
-import type { DrizzleD1Database } from "drizzle-orm/d1";
 
+import type { Db } from "@/db/client";
 import { photoAnalysis } from "@/db/schema";
 
 export type SavePhotoAnalysis = {
@@ -11,10 +11,7 @@ export type SavePhotoAnalysis = {
 };
 
 export const photoAnalysisRepository = {
-  async save(
-    db: DrizzleD1Database,
-    { photoId, wallId, analysis }: SavePhotoAnalysis,
-  ): Promise<void> {
+  async save(db: Db, { photoId, wallId, analysis }: SavePhotoAnalysis): Promise<void> {
     await db
       .insert(photoAnalysis)
       .values({
@@ -43,7 +40,7 @@ export const photoAnalysisRepository = {
   },
 
   async findByPhotoIds(
-    db: DrizzleD1Database,
+    db: Db,
     photoIds: readonly string[],
   ): Promise<ReadonlyMap<string, PhotoAnalysisDTO>> {
     if (photoIds.length === 0) {
@@ -72,7 +69,7 @@ export const photoAnalysisRepository = {
     return map;
   },
 
-  async findByPhotoId(db: DrizzleD1Database, photoId: string): Promise<PhotoAnalysisDTO | null> {
+  async findByPhotoId(db: Db, photoId: string): Promise<PhotoAnalysisDTO | null> {
     const rows = await db
       .select()
       .from(photoAnalysis)
