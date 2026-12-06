@@ -9,6 +9,11 @@ export * from "./uploads";
 export { type AppOptions, createApp } from "@/app/app";
 export type { AppBindings } from "@/core/runtime/bindings";
 export { clientFingerprints } from "@/core/security/client-ip";
-export { photos, settings } from "@/db/schema";
+export { photoAnalysis, photos, settings } from "@/db/schema";
+export {
+  createGrokWorkflow,
+  type GrokWorkflowConfig,
+  photoAnalysisRepository,
+} from "@/grok-workflow";
 export { purgeExpiredAdminFailures } from "@/jobs/purge-expired-photos";
 export { settingsKey } from "@/modules/settings";

@@ -74,6 +74,19 @@ Manual approval is the default. Control is the host's desk: today's numbers (on 
 
 A Hono API on Cloudflare Workers, photos in R2, rows in D1, and one Durable Object that pushes each approval to every screen. It hibernates while nothing is happening, so a connected screen sitting idle costs nothing.
 
+### AI features (powered by Grok)
+
+**Optional** Grok-powered photo moderation and AI caption generation. When enabled with an xAI API key, BoothWall can:
+
+- **Automatically flag inappropriate content** using Grok's vision API (nudity, violence, offensive material)
+- **Detect quality issues** like blurry, dark, or empty photos
+- **Generate AI caption suggestions** for guest uploads that arrive without captions
+- **Score photos** (0-1) for visual appeal to help pick the best moments for the wall
+
+The AI features are **fully opt-in**: disabled unless you configure an `XAI_API_KEY` secret, with graceful fallback to manual-only moderation if the API times out or errors. Photos are only sent to xAI when you've explicitly enabled it.
+
+**Setup:** Get an xAI API key from [console.x.ai](https://console.x.ai), add it as a Worker secret (`wrangler secret put XAI_API_KEY`), and configure `smartModeration` in your `boothwall.config.ts`. See [examples/grok-moderation](examples/grok-moderation) for a complete integration example.
+
 ## Try it
 
 Tested on macOS on Apple Silicon with Node 24, pnpm 10 and Vega SDK 0.24.12112.
