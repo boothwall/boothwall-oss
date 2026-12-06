@@ -1,4 +1,4 @@
-import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const photos = sqliteTable(
   "photos",
@@ -58,5 +58,21 @@ export const settings = sqliteTable("settings", {
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });
 
+export const photoAnalysis = sqliteTable("photo_analysis", {
+  photoId: text("photo_id")
+    .primaryKey()
+    .references(() => photos.id, { onDelete: "cascade" }),
+  wallId: text("wall_id").notNull().default("default"),
+  verdict: text("verdict", { enum: ["safe", "flagged", "unreviewed"] }).notNull(),
+  flags: text("flags").notNull().default("[]"),
+  issues: text("issues").notNull().default("[]"),
+  suggestedTribe: text("suggested_tribe"),
+  suggestedCaption: text("suggested_caption"),
+  highlight: real("highlight"),
+  analysedAt: integer("analysed_at", { mode: "timestamp_ms" }).notNull(),
+});
+
 export type PhotoRow = typeof photos.$inferSelect;
 export type NewPhotoRow = typeof photos.$inferInsert;
+export type PhotoAnalysisRow = typeof photoAnalysis.$inferSelect;
+export type NewPhotoAnalysisRow = typeof photoAnalysis.$inferInsert;
